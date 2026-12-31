@@ -267,6 +267,7 @@ contains
     namelist /elm_inparm / read_wetl_surf_wat_elev_from_surf
 
     namelist /elm_inparm / wetl_col1_wt, wetl_pft, wetl_col1_elev_offset, wetl_elev_yr_first, wetl_elev_yr_last
+    namelist /elm_inparm / wetl_micro_sigma
 
     namelist /elm_inparm/  &
          use_c14_bombspike, atm_c14_filename
@@ -791,6 +792,7 @@ contains
     call mpi_bcast (wetl_col1_wt, 1, MPI_REAL8, 0, mpicom, ier)
     call mpi_bcast (wetl_pft, 1, MPI_INTEGER, 0, mpicom, ier)
     call mpi_bcast (wetl_col1_elev_offset, 1, MPI_REAL8, 0, mpicom, ier)
+    call mpi_bcast (wetl_micro_sigma, 1, MPI_REAL8, 0, mpicom, ier)
     call mpi_bcast (wetl_elev_yr_first, 1, MPI_INTEGER, 0, mpicom, ier)
     call mpi_bcast (wetl_elev_yr_last, 1, MPI_INTEGER, 0, mpicom, ier)
 

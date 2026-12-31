@@ -1546,6 +1546,12 @@ PFT index of both wetland patches; -1 (default) keeps C3 non-arctic grass (publi
 Height (mm) of wetland column 1 (hummock) above column 2 (hollow); the forced water level of column 1 is lowered by it (default 0).
 </entry>
 
+<entry id="wetl_micro_sigma" type="real" category="physics"
+       group="elm_inparm" valid_values="" >
+Spread (standard deviation, m) of the soil surface within a wetland column, used for the CH4 inundated fraction when the
+water level is prescribed. Zero or negative (default -1) keeps micro_sigma computed from SLOPE (published ELM-Wet).
+</entry>
+
 <entry id="wetl_elev_yr_first" type="integer" category="physics"
        group="elm_inparm" valid_values="" >
 First year of SurfWatElev_Wet_YEAR to cycle through for model years outside wetl_elev_yr_first..wetl_elev_yr_last (0, default: no cycling).

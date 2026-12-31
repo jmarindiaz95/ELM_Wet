@@ -1364,7 +1364,7 @@ contains
     use CH4varcon          , only : replenishlakec, allowlakeprod, ch4offline, fin_use_fsat
     use elm_varcon         , only : secspday
     use landunit_varcon  , only : istwet
-    use elm_varctl         , only : read_wetl_surf_wat_elev_from_surf
+    use elm_varctl         , only : read_wetl_surf_wat_elev_from_surf, wetl_micro_sigma
     
     !
     ! !ARGUMENTS:
@@ -1562,6 +1562,8 @@ contains
             if (lun_pp%itype(l) == istwet .and.  read_wetl_surf_wat_elev_from_surf) then
                d = h2osfc_wet(c) + h2osfc_wet_lb
                sigma=1.0e3 * micro_sigma(c)
+               ! micro_sigma from SLOPE is 0.39 m at a flat site, far wider than the seasonal water level range
+               if (wetl_micro_sigma > 0._r8) sigma = 1.0e3_r8 * wetl_micro_sigma
                finundated(c) = 0.5*(1.0_r8+erf(d/(sigma*sqrt(2.0))))
             else
                finundated(c) = frac_h2osfc(c)
